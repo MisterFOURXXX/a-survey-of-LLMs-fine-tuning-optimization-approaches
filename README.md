@@ -102,16 +102,14 @@ Fine-tuning modern LLMs is primarily constrained by GPU memory across four walls
 
 ### 1.2 Objective and Research Gap
 
-The objective is to **explain, implement, and fairly compare fine-tuning optimization methods** under a fixed backbone, a shared data pipeline, and a unified evaluation protocol on a single consumer GPU.
-
-**Objectives:**
+The objective is to **explain, implement, and fairly compare fine-tuning optimization methods** under a fixed backbone, a shared data pipeline, and a unified evaluation protocol on a single consumer GPU. Objectives are:
 
 - **Foundational Understanding:** Explain the *why* behind each optimization method — which tensor, at which stage, is being compressed or traded.
 - **Hands-On Implementation:** Provide working training scripts under `scripts/` and walkthrough notebooks under `notebooks/` that can be run on a single consumer GPU.
 - **Modular Design:** Encapsulate every method behind a small, readable API in the `src/llm_optimization/` package so the codebase reads as documentation.
 - **Fair Comparison:** Evaluate every method on the same test split with the same generation settings, reporting accuracy, latency, throughput, and VRAM side by side.
 
-**Research Gap:** Existing fine-tuning optimization references describe techniques in isolation or with method-specific, non-comparable codebases. There is a lack of a unified, reproducible benchmark that operationalizes each optimization strategy as a runnable experiment over the same data pipeline and evaluation protocol, so that differences in quality, latency, throughput, and VRAM are attributable to the optimization methods themselves rather than to implementation or pipeline drift.
+Existing fine-tuning optimization references describe techniques in isolation or with method-specific, non-comparable codebases. There is a lack of a unified, reproducible benchmark that operationalizes each optimization strategy as a runnable experiment over the same data pipeline and evaluation protocol, so that differences in quality, latency, throughput, and VRAM are attributable to the optimization methods themselves rather than to implementation or pipeline drift.
 
 ### 1.3 Contributions
 
