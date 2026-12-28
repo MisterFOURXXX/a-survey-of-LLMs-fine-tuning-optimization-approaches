@@ -30,13 +30,6 @@ The training optimization strategies implemented as dedicated modules under the 
 
 Every method exports a comparable training artifact to its configured output directory, and the shared cross-method inference benchmark notebook evaluates all of them on the same test split using a unified set of metrics — ROUGE, BLEU, latency, throughput, and VRAM. Rather than proposing a new algorithm, this work is positioned as a systems-level empirical survey that characterizes the memory, compute, and quality trade-offs of each strategy under a fixed backbone, a fixed data pipeline, and a fixed evaluation protocol.
 
-### Contributions
-
-* **Optimization taxonomy:** A mapping of fine-tuning optimization methods to specific memory bottlenecks.
-* **Unified wrapper:** A thin, consistent implementation across `transformers`, `peft`, `bitsandbytes`, `accelerate`, and `deepspeed`.
-* **Shared evaluation protocol:** Standardized benchmarking using ROUGE, BLEU, latency, throughput, and VRAM.
-* **Reproducible pipeline:** End-to-end reproducibility through YAML-driven orchestration, a shared data loader, and a cross-method benchmark notebook.
-
 ---
 
 ## Table of Contents
@@ -111,24 +104,18 @@ Fine-tuning modern LLMs is primarily constrained by GPU memory across four walls
 
 The objective is to **explain, implement, and fairly compare fine-tuning optimization methods** under a fixed backbone, a shared data pipeline, and a unified evaluation protocol on a single consumer GPU.
 
-**Primary Objectives:**
+**Objectives:**
 
 - **Foundational Understanding:** Explain the *why* behind each optimization method — which tensor, at which stage, is being compressed or traded.
 - **Hands-On Implementation:** Provide working training scripts under `scripts/` and walkthrough notebooks under `notebooks/` that can be run on a single consumer GPU.
 - **Modular Design:** Encapsulate every method behind a small, readable API in the `src/llm_optimization/` package so the codebase reads as documentation.
 - **Fair Comparison:** Evaluate every method on the same test split with the same generation settings, reporting accuracy, latency, throughput, and VRAM side by side.
 
-**Technical Objectives:**
-
-- Build a **loader → preprocessor → tokenizer → model → trainer** pipeline shared across all methods.
-- Provide **YAML configuration files** under `configs/` that isolate method-specific knobs.
-- Provide **evaluation utilities** that work with any fine-tuned artifact — PEFT adapter or full model.
-- Provide a **vLLM preparation helper** that automatically merges PEFT adapters so vLLM can serve them.
-
 **Research Gap:** Existing fine-tuning optimization references describe techniques in isolation or with method-specific, non-comparable codebases. There is a lack of a unified, reproducible benchmark that operationalizes each optimization strategy as a runnable experiment over the same data pipeline and evaluation protocol, so that differences in quality, latency, throughput, and VRAM are attributable to the optimization methods themselves rather than to implementation or pipeline drift.
 
 ### 1.3 Contributions
 
+Contributions in this repository include:
 1. A taxonomy of fine-tuning optimization methods mapped to the memory bottleneck each one attacks.
 2. A unified, thin-wrapper implementation across Transformers, PEFT, bitsandbytes, Accelerate, and DeepSpeed.
 3. A shared data pipeline and evaluation protocol that make cross-method comparison mechanical.
